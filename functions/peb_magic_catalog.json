@@ -1,0 +1,170 @@
+{
+  "mensaje_falso": {
+    "name": "Mensaje falso",
+    "tier": 1,
+    "cooldownDays": 7,
+    "requiresTarget": true,
+    "effect": "fakePost"
+  },
+  "cambio_nombre": {
+    "name": "Cambio de nombre",
+    "tier": 1,
+    "cooldownDays": 14,
+    "requiresTarget": true,
+    "effect": "temporaryName"
+  },
+  "galleta_suerte": {
+    "name": "Galleta de la suerte",
+    "tier": 1,
+    "cooldownDays": 1,
+    "requiresTarget": false,
+    "effect": "fortune"
+  },
+  "reroll_tienda": {
+    "name": "Reroll de tienda",
+    "tier": 1,
+    "cooldownDays": 3,
+    "requiresTarget": false,
+    "effect": "marketReroll"
+  },
+  "ponme_cubata": {
+    "name": "Ponme un cubata",
+    "tier": 2,
+    "cooldownDays": 14,
+    "requiresTarget": false,
+    "effect": "irlCard"
+  },
+  "te_pongo_cubata": {
+    "name": "Te pongo un cubata",
+    "tier": 2,
+    "cooldownDays": 14,
+    "requiresTarget": false,
+    "effect": "irlCard"
+  },
+  "sobre_extra_tcg": {
+    "name": "Sobre extra TCG",
+    "tier": 2,
+    "cooldownDays": 10,
+    "requiresTarget": false,
+    "effect": "extraFarmPack"
+  },
+  "censura_arcana": {
+    "name": "Censura arcana",
+    "tier": 2,
+    "cooldownDays": 7,
+    "requiresTarget": true,
+    "effect": "postCensor"
+  },
+  "robo_tcg": {
+    "name": "Robo TCG",
+    "tier": 3,
+    "cooldownDays": 21,
+    "requiresTarget": true,
+    "effect": "animalTheft"
+  },
+  "norma_una_hora": {
+    "name": "Norma durante una hora",
+    "tier": 3,
+    "cooldownDays": 14,
+    "requiresTarget": false,
+    "effect": "irlCard"
+  },
+  "batalla_extra": {
+    "name": "Batalla extra",
+    "tier": 3,
+    "cooldownDays": 7,
+    "requiresTarget": false,
+    "effect": "extraBattle"
+  },
+  "desarme": {
+    "name": "Desarme",
+    "tier": 3,
+    "cooldownDays": 10,
+    "requiresTarget": true,
+    "effect": "disarm"
+  },
+  "del_uno_al_que": {
+    "name": "Del 1 al que",
+    "tier": 4,
+    "cooldownDays": 21,
+    "requiresTarget": false,
+    "effect": "irlCard"
+  },
+  "escudo_rogue": {
+    "name": "Escudo Rogue",
+    "tier": 4,
+    "cooldownDays": 10,
+    "requiresTarget": false,
+    "effect": "rogueShield"
+  },
+  "ronda_juego_beber": {
+    "name": "Ronda de juego para beber",
+    "tier": 4,
+    "cooldownDays": 21,
+    "requiresTarget": false,
+    "effect": "irlCard"
+  },
+  "block_app": {
+    "name": "Block App",
+    "tier": 4,
+    "cooldownDays": 30,
+    "requiresTarget": true,
+    "effect": "appBlock"
+  },
+  "del_uno_al_dos": {
+    "name": "Del 1 al 2",
+    "tier": 5,
+    "cooldownDays": 30,
+    "requiresTarget": false,
+    "effect": "irlCard"
+  },
+  "apuesta_forzada": {
+    "name": "Apuesta forzada",
+    "tier": 5,
+    "cooldownDays": 30,
+    "requiresTarget": false,
+    "effect": "irlCard"
+  },
+  "azar": {
+    "name": "Azar",
+    "tier": 5,
+    "cooldownDays": 14,
+    "requiresTarget": false,
+    "effect": "randomSpell"
+  },
+  "invocar_objeto": {
+    "name": "Invocar objeto",
+    "tier": 5,
+    "cooldownDays": 3,
+    "requiresTarget": false,
+    "effect": "summonItem"
+  },
+  "hidalgo": {
+    "name": "Hidalgo",
+    "tier": 6,
+    "cooldownDays": 30,
+    "requiresTarget": false,
+    "effect": "irlCard"
+  },
+  "manipulacion_pruebas": {
+    "name": "Manipulación de pruebas",
+    "tier": 6,
+    "cooldownDays": 45,
+    "requiresTarget": false,
+    "effect": "irlCard"
+  },
+  "dado_trucado": {
+    "name": "Dado trucado",
+    "tier": 6,
+    "cooldownDays": 45,
+    "requiresTarget": false,
+    "effect": "casinoWin"
+  },
+  "exceso_medios": {
+    "name": "Exceso de medios",
+    "tier": 6,
+    "cooldownDays": 1,
+    "requiresTarget": false,
+    "effect": "overcast"
+  }
+}

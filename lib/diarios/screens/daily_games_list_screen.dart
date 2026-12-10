@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../data/profile_repository.dart';
+import '../../features/rpg/screens/battle_screen.dart';
+import '../../fish/repositories/fish_repository.dart';
+import '../../fish/screens/fish_pack_screen.dart';
 import '../models/daily_game_models.dart';
 import '../repositories/daily_games_repository.dart';
 import 'daily_game_detail_screen.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import '../../fish/repositories/fish_repository.dart';
-import '../../fish/screens/fish_pack_screen.dart';
 
 class DailyGamesListScreen extends StatefulWidget {
   const DailyGamesListScreen({
@@ -29,6 +30,8 @@ class _DailyGamesListScreenState extends State<DailyGamesListScreen> {
   void initState() {
     super.initState();
     widget.repository.ensureTodayChallenges();
+    // Recupera XP de juegos del dia ya terminados si fallo la red.
+    widget.repository.syncTodayXp(widget.currentProfileId);
   }
 
   @override
@@ -39,7 +42,7 @@ class _DailyGamesListScreenState extends State<DailyGamesListScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         icon: const Icon(Icons.set_meal),
-        label: const Text('Pecera'),
+        label: const Text('Granja'),
         onPressed: () {
           Navigator.of(context).push(
             MaterialPageRoute(
@@ -63,17 +66,23 @@ class _DailyGamesListScreenState extends State<DailyGamesListScreen> {
             return const Center(child: CircularProgressIndicator());
           }
 
-          final games = snap.data!;
-          if (games.isEmpty) {
-            return const Center(child: Text('No hay juegos disponibles.'));
-          }
+          final games = snap.data!
+              .where((game) => game.id != DailyGameId.zip.id)
+              .toList();
 
           return ListView.separated(
             padding: const EdgeInsets.all(16),
-            itemCount: games.length,
+            itemCount: games.length + 1,
             separatorBuilder: (_, __) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
-              final game = games[index];
+              if (index == 0) {
+                return _DailyBattleCard(
+                  currentProfileId: widget.currentProfileId,
+                );
+              }
+
+              final game = games[index - 1];
+
               return _GameCard(
                 game: game,
                 currentProfileId: widget.currentProfileId,
@@ -82,6 +91,64 @@ class _DailyGamesListScreenState extends State<DailyGamesListScreen> {
             },
           );
         },
+      ),
+    );
+  }
+}
+
+class _DailyBattleCard extends StatelessWidget {
+  const _DailyBattleCard({
+    required this.currentProfileId,
+  });
+
+  final String currentProfileId;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      color: Colors.deepPurple.shade50,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => BattleScreen(
+                currentProfileId: currentProfileId,
+              ),
+            ),
+          );
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              CircleAvatar(
+                backgroundColor: Colors.deepPurple.shade700,
+                foregroundColor: Colors.white,
+                child: const Icon(Icons.sports_martial_arts),
+              ),
+              const SizedBox(width: 12),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Batalla diaria',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18,
+                      ),
+                    ),
+                    SizedBox(height: 6),
+                    Text('Combate contra monstruos progresivos'),
+                    Text('Recompensa: monedas RPG + 25 XP'),
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -110,9 +177,12 @@ class _GameCard extends StatelessWidget {
             final stats = statsSnap.data;
 
             String stateText = 'No iniciado';
-            if (session != null && session.status == DailySessionStatus.inProgress) {
+
+            if (session != null &&
+                session.status == DailySessionStatus.inProgress) {
               stateText = 'En curso';
-            } else if (session != null && session.status == DailySessionStatus.completed) {
+            } else if (session != null &&
+                session.status == DailySessionStatus.completed) {
               stateText = 'Completado';
             }
 

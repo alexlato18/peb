@@ -6,6 +6,7 @@ import 'package:peb/diarios/models/loldle_entry.dart';
 import 'package:peb/diarios/models/pokedle_entry.dart';
 import 'package:peb/diarios/repositories/dle_data_repository.dart';
 import 'package:peb/diarios/services/dle_compare_service.dart';
+import 'package:peb/diarios/services/daily_game_xp_service.dart';
 import 'package:peb/services/daily_addict_tag_service.dart';
 
 import '../../data/profile_repository.dart';
@@ -48,9 +49,22 @@ class DailyGamesRepository {
 
   final DleDataRepository _dleDataRepository = const DleDataRepository();
   final DleCompareService _dleCompareService = const DleCompareService();
-
+  final DailyGameXpService _dailyXp = DailyGameXpService();
+  
   DocumentReference<Map<String, dynamic>> get _groupDoc =>
       _db.collection('groups').doc('peb');
+
+  /// Recupera recompensas del dia si se cerro la app justo tras completar.
+  /// Una marca por juego/dia impide repetir XP.
+  Future<void> syncTodayXp(String profileId) async {
+    try {
+      final result = await _dailyXp.syncTodayRewards(profileId: profileId);
+      debugPrint('[PEB/XP] Sincronizacion de $profileId: $result');
+    } catch (error, stack) {
+      debugPrint('[PEB/XP] Error al sincronizar XP: $error');
+      debugPrintStack(stackTrace: stack);
+    }
+  }
 
   CollectionReference<Map<String, dynamic>> get _catalogCol =>
       _groupDoc.collection('daily_games_catalog');
@@ -900,6 +914,13 @@ class DailyGamesRepository {
     final statsRef = _statsCol.doc('${profileId}_$gameId');
 
     await _db.runTransaction((tx) async {
+      // Segunda comprobacion bajo transaccion: evita incrementar estadisticas
+      // dos veces si llegan dos respuestas correctas simultaneamente.
+      final freshSession = await tx.get(sessionRef);
+      if (!freshSession.exists ||
+          freshSession.data()?['status'] == DailySessionStatus.completed.id) {
+        return;
+      }
       final statsSnap = await tx.get(statsRef);
       final prevStats = statsSnap.exists && statsSnap.data() != null
           ? DailyGameStats.fromMap(statsSnap.id, statsSnap.data()!)
@@ -960,9 +981,27 @@ class DailyGamesRepository {
         'averageTimeMs': nextAvgTime,
       }, SetOptions(merge: true));
     });
-    await DailyAddictTagService(_db).checkAndUnlockAddict(
-      profileId: profileId,
-    );
+    // El sistema de tags no debe impedir acreditar XP si falla.
+    try {
+      await DailyAddictTagService(_db).checkAndUnlockAddict(
+        profileId: profileId,
+      );
+    } catch (error, stack) {
+      debugPrint('[PEB/TAGS] No se pudo comprobar Daily Addict: $error');
+      debugPrintStack(stackTrace: stack);
+    }
+    // La sesion y el resultado ya estan persistidos. El servidor comprueba
+    // el perfil seleccionado y usa una marca de premio para evitar duplicados.
+    // Si la red falla, syncTodayXp() lo reintenta al abrir Juegos diarios.
+    try {
+      await _dailyXp.rewardDailyGameCompletion(
+        gameId: gameId,
+        profileId: profileId,
+      );
+    } catch (error, stack) {
+      debugPrint('[PEB/XP] No se pudo reclamar $gameId/$profileId: $error');
+      debugPrintStack(stackTrace: stack);
+    }
   }
     Future<void> completeSudokuManually({
       required String profileId,

@@ -4,6 +4,8 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:peb/constitution/constituion_screen.dart';
 import 'package:peb/data/secret_tags.dart';
+import 'package:peb/features/beer/screens/beer_passport_screen.dart';
+import 'package:peb/features/rpg/screens/rpg_home_screen.dart';
 import 'package:peb/feedback/screens/feedback_screens.dart';
 import 'package:peb/services/ghost_services.dart';
 import 'package:peb/services/secret_tag_service.dart';
@@ -20,6 +22,7 @@ import 'home_games_screen.dart';
 import 'home_gala_screen.dart';
 import 'package:peb/fish/repositories/fish_repository.dart';
 import 'package:peb/fish/widgets/fishbowl_background.dart';
+import 'package:peb/fish/screens/fish_pack_screen.dart';
 import '../albums/data/event_repository.dart';
 import '../albums/data/photo_repository.dart';
 import '../albums/screens/events_screen.dart';
@@ -39,7 +42,7 @@ class HomeScreen extends StatefulWidget  {
 
 class _HomeScreenState extends State<HomeScreen> {
   bool _menuVisible = true;
-  bool _fishEffectsEnabled = true;
+  bool _fishEffectsEnabled = false;
   String? _currentFishbowlProfileId;
   void _openSettings(BuildContext context) {
     Navigator.of(context).push(
@@ -52,6 +55,19 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+Future<void> runPhotoHashBackfill() async {
+  final functions = FirebaseFunctions.instanceFor(region: 'europe-west1');
+  final callable = functions.httpsCallable('backfillPhotoHashes');
+
+  final result = await callable.call({
+    'scanLimit': 5000,
+    'processLimit': 1000,
+    'force': false,
+    'dryRun': false,
+  });
+
+  print(result.data);
+}
   Future<void> _unlockNerdTag(BuildContext context, Profile profile) async {
     await SecretTagService(FirebaseFirestore.instance).unlockSecretTag(
       profile: profile,
@@ -75,8 +91,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   return Center(
     child: SizedBox(
-      width: 260,
-      height: 42,
+      width: 285,
+      height: 46,
       child: OutlinedButton.icon(
         icon: Icon(icon, size: 18),
         label: Text(text),
@@ -131,10 +147,40 @@ Widget build(BuildContext context) {
             GhostService(FirebaseFirestore.instance).registerSilentVisit(profile);
           });
 
-          return StreamBuilder<List<Profile>>(
+          return StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+            stream: FirebaseFirestore.instance.collection('magicAppBlocks')
+                .doc(profileId).snapshots(),
+            builder: (context, blockSnap) {
+              final until = blockSnap.data?.data()?['until'];
+              if (until is Timestamp && DateTime.now().isBefore(until.toDate())) {
+                return Scaffold(
+                  backgroundColor: const Color(0xFF13201B),
+                  body: SafeArea(child: Center(child: Padding(
+                    padding: const EdgeInsets.all(26),
+                    child: Column(mainAxisSize: MainAxisSize.min,children:[
+                      const Icon(Icons.lock_clock_rounded,size:70,color:Color(0xFFD4AF37)),
+                      const SizedBox(height:18),
+                      const Text('BLOCK APP',style:TextStyle(color:Colors.white,
+                        fontSize:28,fontWeight:FontWeight.w800)),
+                      const SizedBox(height:10),
+                      const Text('Un Mago ha bloqueado este perfil temporalmente.',
+                        style:TextStyle(color:Colors.white70),textAlign:TextAlign.center),
+                      const SizedBox(height:12),
+                      Text('Hasta: ${until.toDate().toLocal()}',
+                        style:const TextStyle(color:Color(0xFFD4AF37))),
+                      const SizedBox(height:15),
+                      TextButton(onPressed:()=>_openSettings(context),
+                        child:const Text('Ajustes')),
+                    ]),
+                  ))),
+                );
+              }
+              return StreamBuilder<List<Profile>>(
             stream: widget.profileRepository.watchProfiles(),
             builder: (context, profilesSnap) {
-              final profiles = profilesSnap.data ?? [profile];
+              final profiles = profilesSnap.data?.isNotEmpty == true
+                  ? profilesSnap.data!
+                  : <Profile>[profile];
 
               _currentFishbowlProfileId ??= profile.id;
 
@@ -164,7 +210,8 @@ Widget build(BuildContext context) {
               return Scaffold(
                 extendBodyBehindAppBar: true,
                 appBar: AppBar(
-                  title: Text('PEB · ${profile.name}'),
+                  title: Text('PEB · ${profile.name}',
+                     style: const TextStyle(fontWeight: FontWeight.w700, letterSpacing:0.3)),
                   backgroundColor: Colors.black.withOpacity(0.18),
                   foregroundColor: Colors.white,
                   elevation: 0,
@@ -192,7 +239,8 @@ Widget build(BuildContext context) {
                       },
                     ),
                     IconButton(
-                      icon: const Icon(Icons.settings),
+                      tooltip: 'Ajustes',
+                       icon: const Icon(Icons.settings),
                       onPressed: () => _openSettings(context),
                     ),
                   ],
@@ -226,7 +274,7 @@ Widget build(BuildContext context) {
                           
                           Expanded(
                             child: Container(
-                              height: 42,
+                              height: 46,
                               alignment: Alignment.center,
                               margin:
                                   const EdgeInsets.symmetric(horizontal: 8),
@@ -240,8 +288,8 @@ Widget build(BuildContext context) {
                               ),
                               child: Text(
                                 currentFishbowlProfile.id == profile.id
-                                    ? 'Tu pecera'
-                                    : 'Pecera de ${currentFishbowlProfile.name}',
+                                    ? 'Tu granja'
+                                    : 'Granja de ${currentFishbowlProfile.name}',
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
                                   color: Color(0xFFD4AF37),
@@ -271,45 +319,23 @@ Widget build(BuildContext context) {
                         duration: const Duration(milliseconds: 250),
                         opacity: _menuVisible ? 1 : 0,
                         child: Align(
-                          alignment: Alignment.center,
+                          alignment: Alignment.bottomCenter,
                           child: ConstrainedBox(
                             constraints:
                                 const BoxConstraints(maxWidth: 420),
                             child: Padding(
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 16),
-                              child: Column(
+                              child: SizedBox(
+                                height: (MediaQuery.sizeOf(context).height - 215).clamp(250, 720).toDouble(),
+                                child: SingleChildScrollView(
+                                  physics: const BouncingScrollPhysics(),
+                                  child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 crossAxisAlignment:
                                     CrossAxisAlignment.stretch,
                                 children: [
-                                  KonamiDetector(
-                                    onCompleted: () =>
-                                        _unlockNerdTag(context, profile),
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 18,
-                                      ),
-                                      child: Text(
-                                        'Menú PEB 2.0',
-                                        textAlign: TextAlign.center,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .headlineSmall
-                                            ?.copyWith(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.bold,
-                                              shadows: const [
-                                                Shadow(
-                                                  blurRadius: 8,
-                                                  color: Colors.black,
-                                                ),
-                                              ],
-                                            ),
-                                      ),
-                                    ),
-                                  ),
-
+                                  
                                   const SizedBox(height: 10),
 
                                   _homeButton(
@@ -411,8 +437,8 @@ Widget build(BuildContext context) {
 
                                       return Center(
                                         child: SizedBox(
-                                          width: 260,
-                                          height: 42,
+                                          width: 285,
+                                          height: 46,
                                           child: OutlinedButton.icon(
                                             icon: Stack(
                                               clipBehavior: Clip.none,
@@ -492,9 +518,36 @@ Widget build(BuildContext context) {
                                       );
                                     },
                                   ),
-
                                   const SizedBox(height: 10),
-
+                                  _homeButton(
+                                    icon: Icons.sports_bar_outlined,
+                                    text: 'Pasaporte Cervecero',
+                                    onPressed: () {{
+                                      Navigator.push(context, MaterialPageRoute(
+                                        builder: (_) => BeerPassportScreen(
+                                          currentProfile: profile,
+                                          profileRepository: widget.profileRepository,
+                                          ),
+                                        ));
+                                      }},
+                                    ),
+                                  const SizedBox(height: 10),
+                                  _homeButton(
+                                    icon: Icons.shield_outlined,
+                                    text: 'RPG',
+                                    onPressed: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) => RpgHomeScreen(
+                                            currentProfileId: profileId,
+                                            profileRepository: widget.profileRepository,
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                  const SizedBox(height: 10),
                                   _homeButton(
                                     icon: Icons.sports_esports_outlined,
                                     text: 'Juegos',
@@ -529,6 +582,8 @@ Widget build(BuildContext context) {
                                   ),
                                 ],
                               ),
+                              ),
+                              ),
                             ),
                           ),
                         ),
@@ -539,6 +594,8 @@ Widget build(BuildContext context) {
               );
             },
           );
+             },
+           );
         },
       );
     },

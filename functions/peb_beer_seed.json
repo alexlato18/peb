@@ -1,0 +1,692 @@
+[
+  {
+    "name": "Estrella Galicia Especial",
+    "brewery": "Hijos de Rivera",
+    "countryCode": "ES",
+    "style": "Lager"
+  },
+  {
+    "name": "1906 Reserva Especial",
+    "brewery": "Hijos de Rivera",
+    "countryCode": "ES",
+    "style": "Lager"
+  },
+  {
+    "name": "Mahou Cinco Estrellas",
+    "brewery": "Mahou",
+    "countryCode": "ES",
+    "style": "Lager"
+  },
+  {
+    "name": "Mahou Clásica",
+    "brewery": "Mahou",
+    "countryCode": "ES",
+    "style": "Lager"
+  },
+  {
+    "name": "Alhambra Reserva 1925",
+    "brewery": "Cervezas Alhambra",
+    "countryCode": "ES",
+    "style": "Lager"
+  },
+  {
+    "name": "Alhambra Especial",
+    "brewery": "Cervezas Alhambra",
+    "countryCode": "ES",
+    "style": "Lager"
+  },
+  {
+    "name": "San Miguel Especial",
+    "brewery": "San Miguel",
+    "countryCode": "ES",
+    "style": "Lager"
+  },
+  {
+    "name": "Cruzcampo Especial",
+    "brewery": "Cruzcampo",
+    "countryCode": "ES",
+    "style": "Lager"
+  },
+  {
+    "name": "Ambar Especial",
+    "brewery": "La Zaragozana",
+    "countryCode": "ES",
+    "style": "Lager"
+  },
+  {
+    "name": "Voll-Damm Doble Malta",
+    "brewery": "Damm",
+    "countryCode": "ES",
+    "style": "Märzen"
+  },
+  {
+    "name": "Estrella Damm",
+    "brewery": "Damm",
+    "countryCode": "ES",
+    "style": "Lager"
+  },
+  {
+    "name": "Turia Märzen",
+    "brewery": "Damm",
+    "countryCode": "ES",
+    "style": "Märzen"
+  },
+  {
+    "name": "Moritz Original",
+    "brewery": "Moritz",
+    "countryCode": "ES",
+    "style": "Lager"
+  },
+  {
+    "name": "Keler",
+    "brewery": "Keler",
+    "countryCode": "ES",
+    "style": "Lager"
+  },
+  {
+    "name": "El Águila Sin Filtrar",
+    "brewery": "El Águila",
+    "countryCode": "ES",
+    "style": "Lager"
+  },
+  {
+    "name": "La Virgen Lager",
+    "brewery": "La Virgen",
+    "countryCode": "ES",
+    "style": "Lager"
+  },
+  {
+    "name": "Estrella de Levante",
+    "brewery": "Estrella de Levante",
+    "countryCode": "ES",
+    "style": "Lager"
+  },
+  {
+    "name": "Alhambra Reserva Roja",
+    "brewery": "Cervezas Alhambra",
+    "countryCode": "ES",
+    "style": "Bock"
+  },
+  {
+    "name": "Paulaner Hefe-Weißbier Naturtrüb",
+    "brewery": "Paulaner",
+    "countryCode": "DE",
+    "style": "Hefeweizen"
+  },
+  {
+    "name": "Augustiner Lagerbier Hell",
+    "brewery": "Augustiner-Bräu",
+    "countryCode": "DE",
+    "style": "Helles"
+  },
+  {
+    "name": "Weihenstephaner Hefeweissbier",
+    "brewery": "Weihenstephan",
+    "countryCode": "DE",
+    "style": "Hefeweizen"
+  },
+  {
+    "name": "Erdinger Weissbier",
+    "brewery": "Erdinger",
+    "countryCode": "DE",
+    "style": "Hefeweizen"
+  },
+  {
+    "name": "Franziskaner Hefe-Weissbier",
+    "brewery": "Franziskaner",
+    "countryCode": "DE",
+    "style": "Hefeweizen"
+  },
+  {
+    "name": "Beck’s Pils",
+    "brewery": "Beck’s",
+    "countryCode": "DE",
+    "style": "Pilsner"
+  },
+  {
+    "name": "Bitburger Premium Pils",
+    "brewery": "Bitburger",
+    "countryCode": "DE",
+    "style": "Pilsner"
+  },
+  {
+    "name": "Krombacher Pils",
+    "brewery": "Krombacher",
+    "countryCode": "DE",
+    "style": "Pilsner"
+  },
+  {
+    "name": "Warsteiner Premium Verum",
+    "brewery": "Warsteiner",
+    "countryCode": "DE",
+    "style": "Pilsner"
+  },
+  {
+    "name": "Spaten Münchner Hell",
+    "brewery": "Spaten",
+    "countryCode": "DE",
+    "style": "Helles"
+  },
+  {
+    "name": "Schneider Weisse Tap 7 Original",
+    "brewery": "Schneider Weisse",
+    "countryCode": "DE",
+    "style": "Weissbier"
+  },
+  {
+    "name": "Rothaus Tannenzäpfle",
+    "brewery": "Rothaus",
+    "countryCode": "DE",
+    "style": "Pilsner"
+  },
+  {
+    "name": "Duvel",
+    "brewery": "Duvel Moortgat",
+    "countryCode": "BE",
+    "style": "Belgian Strong Golden Ale"
+  },
+  {
+    "name": "Chimay Bleue",
+    "brewery": "Chimay",
+    "countryCode": "BE",
+    "style": "Belgian Strong Dark Ale"
+  },
+  {
+    "name": "Chimay Rouge",
+    "brewery": "Chimay",
+    "countryCode": "BE",
+    "style": "Dubbel"
+  },
+  {
+    "name": "Westmalle Tripel",
+    "brewery": "Westmalle",
+    "countryCode": "BE",
+    "style": "Tripel"
+  },
+  {
+    "name": "Orval",
+    "brewery": "Brasserie d’Orval",
+    "countryCode": "BE",
+    "style": "Belgian Pale Ale"
+  },
+  {
+    "name": "Rochefort 10",
+    "brewery": "Brasserie de Rochefort",
+    "countryCode": "BE",
+    "style": "Quadrupel"
+  },
+  {
+    "name": "Delirium Tremens",
+    "brewery": "Huyghe",
+    "countryCode": "BE",
+    "style": "Belgian Strong Golden Ale"
+  },
+  {
+    "name": "Leffe Blonde",
+    "brewery": "Leffe",
+    "countryCode": "BE",
+    "style": "Abbey Blonde"
+  },
+  {
+    "name": "Hoegaarden Witbier",
+    "brewery": "Hoegaarden",
+    "countryCode": "BE",
+    "style": "Witbier"
+  },
+  {
+    "name": "Tripel Karmeliet",
+    "brewery": "Bosteels",
+    "countryCode": "BE",
+    "style": "Tripel"
+  },
+  {
+    "name": "La Chouffe",
+    "brewery": "Achouffe",
+    "countryCode": "BE",
+    "style": "Belgian Blonde Ale"
+  },
+  {
+    "name": "Pauwel Kwak",
+    "brewery": "Bosteels",
+    "countryCode": "BE",
+    "style": "Belgian Strong Amber Ale"
+  },
+  {
+    "name": "Lindemans Kriek",
+    "brewery": "Lindemans",
+    "countryCode": "BE",
+    "style": "Fruit Lambic"
+  },
+  {
+    "name": "Pilsner Urquell",
+    "brewery": "Plzeňský Prazdroj",
+    "countryCode": "CZ",
+    "style": "Czech Pilsner"
+  },
+  {
+    "name": "Budweiser Budvar Original",
+    "brewery": "Budějovický Budvar",
+    "countryCode": "CZ",
+    "style": "Czech Lager"
+  },
+  {
+    "name": "Velkopopovický Kozel Premium",
+    "brewery": "Velkopopovický Kozel",
+    "countryCode": "CZ",
+    "style": "Czech Lager"
+  },
+  {
+    "name": "Staropramen Premium",
+    "brewery": "Staropramen",
+    "countryCode": "CZ",
+    "style": "Czech Lager"
+  },
+  {
+    "name": "Gambrinus Original 10",
+    "brewery": "Gambrinus",
+    "countryCode": "CZ",
+    "style": "Czech Lager"
+  },
+  {
+    "name": "Guinness Draught",
+    "brewery": "Guinness",
+    "countryCode": "IE",
+    "style": "Irish Dry Stout"
+  },
+  {
+    "name": "Murphy’s Irish Stout",
+    "brewery": "Murphy’s",
+    "countryCode": "IE",
+    "style": "Irish Dry Stout"
+  },
+  {
+    "name": "Smithwick’s Red Ale",
+    "brewery": "Smithwick’s",
+    "countryCode": "IE",
+    "style": "Irish Red Ale"
+  },
+  {
+    "name": "Kilkenny Irish Cream Ale",
+    "brewery": "Kilkenny",
+    "countryCode": "IE",
+    "style": "Irish Red Ale"
+  },
+  {
+    "name": "Punk IPA",
+    "brewery": "BrewDog",
+    "countryCode": "GB",
+    "style": "IPA"
+  },
+  {
+    "name": "London Pride",
+    "brewery": "Fuller’s",
+    "countryCode": "GB",
+    "style": "English Pale Ale"
+  },
+  {
+    "name": "Newcastle Brown Ale",
+    "brewery": "Newcastle",
+    "countryCode": "GB",
+    "style": "Brown Ale"
+  },
+  {
+    "name": "Camden Hells",
+    "brewery": "Camden Town Brewery",
+    "countryCode": "GB",
+    "style": "Helles"
+  },
+  {
+    "name": "Old Speckled Hen",
+    "brewery": "Morland",
+    "countryCode": "GB",
+    "style": "English Pale Ale"
+  },
+  {
+    "name": "Landlord",
+    "brewery": "Timothy Taylor",
+    "countryCode": "GB",
+    "style": "Pale Ale"
+  },
+  {
+    "name": "Heineken Original",
+    "brewery": "Heineken",
+    "countryCode": "NL",
+    "style": "Pale Lager"
+  },
+  {
+    "name": "Amstel Lager",
+    "brewery": "Amstel",
+    "countryCode": "NL",
+    "style": "Lager"
+  },
+  {
+    "name": "Grolsch Premium Pilsner",
+    "brewery": "Grolsch",
+    "countryCode": "NL",
+    "style": "Pilsner"
+  },
+  {
+    "name": "La Trappe Quadrupel",
+    "brewery": "La Trappe",
+    "countryCode": "NL",
+    "style": "Quadrupel"
+  },
+  {
+    "name": "Bavaria Premium",
+    "brewery": "Bavaria",
+    "countryCode": "NL",
+    "style": "Lager"
+  },
+  {
+    "name": "Sierra Nevada Pale Ale",
+    "brewery": "Sierra Nevada Brewing",
+    "countryCode": "US",
+    "style": "American Pale Ale"
+  },
+  {
+    "name": "Samuel Adams Boston Lager",
+    "brewery": "Boston Beer Company",
+    "countryCode": "US",
+    "style": "Vienna Lager"
+  },
+  {
+    "name": "Budweiser",
+    "brewery": "Anheuser-Busch",
+    "countryCode": "US",
+    "style": "Lager"
+  },
+  {
+    "name": "Coors Light",
+    "brewery": "Coors",
+    "countryCode": "US",
+    "style": "Light Lager"
+  },
+  {
+    "name": "Blue Moon Belgian White",
+    "brewery": "Blue Moon",
+    "countryCode": "US",
+    "style": "Wheat Ale"
+  },
+  {
+    "name": "Goose Island IPA",
+    "brewery": "Goose Island",
+    "countryCode": "US",
+    "style": "IPA"
+  },
+  {
+    "name": "Lagunitas IPA",
+    "brewery": "Lagunitas",
+    "countryCode": "US",
+    "style": "IPA"
+  },
+  {
+    "name": "Miller Lite",
+    "brewery": "Miller",
+    "countryCode": "US",
+    "style": "Light Lager"
+  },
+  {
+    "name": "Corona Extra",
+    "brewery": "Grupo Modelo",
+    "countryCode": "MX",
+    "style": "Lager"
+  },
+  {
+    "name": "Modelo Especial",
+    "brewery": "Grupo Modelo",
+    "countryCode": "MX",
+    "style": "Lager"
+  },
+  {
+    "name": "Negra Modelo",
+    "brewery": "Grupo Modelo",
+    "countryCode": "MX",
+    "style": "Munich Dunkel"
+  },
+  {
+    "name": "Victoria",
+    "brewery": "Grupo Modelo",
+    "countryCode": "MX",
+    "style": "Vienna Lager"
+  },
+  {
+    "name": "Pacífico Clara",
+    "brewery": "Grupo Modelo",
+    "countryCode": "MX",
+    "style": "Lager"
+  },
+  {
+    "name": "Tecate Original",
+    "brewery": "Cuauhtémoc Moctezuma",
+    "countryCode": "MX",
+    "style": "Lager"
+  },
+  {
+    "name": "Asahi Super Dry",
+    "brewery": "Asahi",
+    "countryCode": "JP",
+    "style": "Dry Lager"
+  },
+  {
+    "name": "Sapporo Premium Beer",
+    "brewery": "Sapporo",
+    "countryCode": "JP",
+    "style": "Lager"
+  },
+  {
+    "name": "Kirin Ichiban",
+    "brewery": "Kirin",
+    "countryCode": "JP",
+    "style": "Lager"
+  },
+  {
+    "name": "Yebisu Premium",
+    "brewery": "Sapporo",
+    "countryCode": "JP",
+    "style": "Lager"
+  },
+  {
+    "name": "Peroni Nastro Azzurro",
+    "brewery": "Peroni",
+    "countryCode": "IT",
+    "style": "Lager"
+  },
+  {
+    "name": "Birra Moretti L’Autentica",
+    "brewery": "Birra Moretti",
+    "countryCode": "IT",
+    "style": "Lager"
+  },
+  {
+    "name": "Ichnusa Non Filtrata",
+    "brewery": "Ichnusa",
+    "countryCode": "IT",
+    "style": "Lager"
+  },
+  {
+    "name": "Menabrea 1846",
+    "brewery": "Menabrea",
+    "countryCode": "IT",
+    "style": "Lager"
+  },
+  {
+    "name": "Carlsberg Pilsner",
+    "brewery": "Carlsberg",
+    "countryCode": "DK",
+    "style": "Pilsner"
+  },
+  {
+    "name": "Tuborg Green",
+    "brewery": "Tuborg",
+    "countryCode": "DK",
+    "style": "Lager"
+  },
+  {
+    "name": "Mikkeller Beer Geek Breakfast",
+    "brewery": "Mikkeller",
+    "countryCode": "DK",
+    "style": "Oatmeal Stout"
+  },
+  {
+    "name": "Super Bock Original",
+    "brewery": "Super Bock",
+    "countryCode": "PT",
+    "style": "Lager"
+  },
+  {
+    "name": "Sagres Original",
+    "brewery": "Sagres",
+    "countryCode": "PT",
+    "style": "Lager"
+  },
+  {
+    "name": "Cristal Pilsener",
+    "brewery": "Cristal",
+    "countryCode": "PT",
+    "style": "Pilsner"
+  },
+  {
+    "name": "Stiegl Goldbräu",
+    "brewery": "Stiegl",
+    "countryCode": "AT",
+    "style": "Lager"
+  },
+  {
+    "name": "Gösser Märzen",
+    "brewery": "Gösser",
+    "countryCode": "AT",
+    "style": "Märzen"
+  },
+  {
+    "name": "Ottakringer Helles",
+    "brewery": "Ottakringer",
+    "countryCode": "AT",
+    "style": "Helles"
+  },
+  {
+    "name": "Kronenbourg 1664",
+    "brewery": "Kronenbourg",
+    "countryCode": "FR",
+    "style": "Lager"
+  },
+  {
+    "name": "Fischer Tradition",
+    "brewery": "Fischer",
+    "countryCode": "FR",
+    "style": "Lager"
+  },
+  {
+    "name": "Meteor Pils",
+    "brewery": "Meteor",
+    "countryCode": "FR",
+    "style": "Pilsner"
+  },
+  {
+    "name": "Żywiec",
+    "brewery": "Żywiec",
+    "countryCode": "PL",
+    "style": "Lager"
+  },
+  {
+    "name": "Tyskie Gronie",
+    "brewery": "Tyskie",
+    "countryCode": "PL",
+    "style": "Lager"
+  },
+  {
+    "name": "Lech Premium",
+    "brewery": "Lech",
+    "countryCode": "PL",
+    "style": "Lager"
+  },
+  {
+    "name": "Brahma Chopp",
+    "brewery": "Brahma",
+    "countryCode": "BR",
+    "style": "Lager"
+  },
+  {
+    "name": "Skol Pilsen",
+    "brewery": "Skol",
+    "countryCode": "BR",
+    "style": "Pilsner"
+  },
+  {
+    "name": "Antarctica Original",
+    "brewery": "Antarctica",
+    "countryCode": "BR",
+    "style": "Lager"
+  },
+  {
+    "name": "Quilmes Clásica",
+    "brewery": "Quilmes",
+    "countryCode": "AR",
+    "style": "Lager"
+  },
+  {
+    "name": "Patagonia Amber Lager",
+    "brewery": "Cervecería Patagonia",
+    "countryCode": "AR",
+    "style": "Amber Lager"
+  },
+  {
+    "name": "Tsingtao Beer",
+    "brewery": "Tsingtao",
+    "countryCode": "CN",
+    "style": "Lager"
+  },
+  {
+    "name": "Singha",
+    "brewery": "Boon Rawd",
+    "countryCode": "TH",
+    "style": "Lager"
+  },
+  {
+    "name": "Chang Classic",
+    "brewery": "ThaiBev",
+    "countryCode": "TH",
+    "style": "Lager"
+  },
+  {
+    "name": "Victoria Bitter",
+    "brewery": "Carlton & United Breweries",
+    "countryCode": "AU",
+    "style": "Lager"
+  },
+  {
+    "name": "Coopers Original Pale Ale",
+    "brewery": "Coopers",
+    "countryCode": "AU",
+    "style": "Pale Ale"
+  },
+  {
+    "name": "Molson Canadian",
+    "brewery": "Molson",
+    "countryCode": "CA",
+    "style": "Lager"
+  },
+  {
+    "name": "Labatt Blue",
+    "brewery": "Labatt",
+    "countryCode": "CA",
+    "style": "Lager"
+  },
+  {
+    "name": "Castle Lager",
+    "brewery": "South African Breweries",
+    "countryCode": "ZA",
+    "style": "Lager"
+  },
+  {
+    "name": "Kingfisher Premium",
+    "brewery": "United Breweries",
+    "countryCode": "IN",
+    "style": "Lager"
+  },
+  {
+    "name": "San Miguel Pale Pilsen",
+    "brewery": "San Miguel Brewery",
+    "countryCode": "PH",
+    "style": "Lager"
+  }
+]

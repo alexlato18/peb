@@ -4,6 +4,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:peb/services/notification_token_service.dart';
 
+import 'package:flutter_localizations/flutter_localizations.dart';
+
 import 'firebase_options.dart';
 import 'data/profile_repository.dart';
 import 'services/auth_service.dart';
@@ -58,6 +60,17 @@ class PEBApp extends StatelessWidget {
 
 
     return MaterialApp(
+
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [
+        Locale('es', 'ES'),
+        Locale('en'),
+      ],
+
       debugShowCheckedModeBanner: false,
       title: 'PEB',
       theme: ThemeData(useMaterial3: true),

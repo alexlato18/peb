@@ -57,7 +57,7 @@ class _FishPackScreenState extends State<FishPackScreen> {
     if (!mounted) return;
     Navigator.pop(context);
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Pez añadido a tu pecera.')),
+      const SnackBar(content: Text('Animal añadido a tu granja.')),
     );
   } catch (e) {
     if (!mounted) return;
@@ -116,7 +116,7 @@ class _FishPackScreenState extends State<FishPackScreen> {
     if (!mounted) return;
     Navigator.pop(context);
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Pez enviado.')),
+      const SnackBar(content: Text('Animal enviado a la granja.')),
     );
   } catch (e) {
     if (!mounted) return;
@@ -130,10 +130,11 @@ class _FishPackScreenState extends State<FishPackScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF061826),
+      backgroundColor: const Color(0xFF14251D),
       appBar: AppBar(
-        title: const Text('Sobre diario'),
-        backgroundColor: const Color(0xFF061826),
+        title: const Text('Sobre de la granja',
+          style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 0.25)),
+        backgroundColor: const Color(0xFF14251D),
         foregroundColor: Colors.white,
       ),
       body: FutureBuilder<List<FishInstance>>(
@@ -163,12 +164,13 @@ class _FishPackScreenState extends State<FishPackScreen> {
               const Padding(
                 padding: EdgeInsets.all(16),
                 child: Text(
-                  'Elige 1 pez. Puedes quedártelo o enviarlo a otra pecera.',
+                  'CINCO ANIMALES · UNA ELECCIÓN\nPersonaliza el animal, graba su voz y envíalo a tu granja o a la de otro miembro.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                    height: 1.4,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -220,7 +222,7 @@ class FishOptionCard extends StatelessWidget {
     final definition = getFishDefinitionById(fish.fishId);
 
     return Card(
-      color: const Color(0xFF102B40),
+      color: const Color(0xFF23352C),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
         side: BorderSide(
@@ -263,14 +265,40 @@ class FishOptionCard extends StatelessWidget {
                 Expanded(
                   child: ElevatedButton(
                     onPressed: disabled ? null : onKeep,
-                    child: const Text('Pecera'),
+                    style: ElevatedButton.styleFrom(
+  padding: const EdgeInsets.symmetric(horizontal: 2),
+  minimumSize: const Size(0, 38),
+),
+                    
+child: const FittedBox(
+  fit: BoxFit.scaleDown,
+  child: Text(
+    'Granja',
+    maxLines: 1,
+    softWrap: false,
+  ),
+),
+
                   ),
                 ),
                 const SizedBox(width: 6),
                 Expanded(
                   child: ElevatedButton(
                     onPressed: disabled ? null : onSend,
-                    child: const Text('Enviar'),
+                    style: ElevatedButton.styleFrom(
+  padding: const EdgeInsets.symmetric(horizontal: 2),
+  minimumSize: const Size(0, 38),
+),
+                    
+child: const FittedBox(
+  fit: BoxFit.scaleDown,
+  child: Text(
+    'Enviar',
+    maxLines: 1,
+    softWrap: false,
+  ),
+),
+
                   ),
                 ),
               ],
@@ -317,58 +345,11 @@ class FishOptionCard extends StatelessWidget {
   }
 }
 
+/// Alias visual para código externo que todavía use FishImage.
 class FishImage extends StatelessWidget {
-  const FishImage({
-    super.key,
-    required this.instance,
-  });
-
+  const FishImage({super.key, required this.instance});
   final FishInstance instance;
 
   @override
-  Widget build(BuildContext context) {
-    final definition = getFishDefinitionById(instance.fishId);
-
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        Image.asset(
-          definition.assetPath,
-          fit: BoxFit.contain,
-        ),
-
-        if (instance.shiny)
-          Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(999),
-              gradient: RadialGradient(
-                colors: [
-                  Colors.white.withOpacity(0.50),
-                  Colors.amber.withOpacity(0.20),
-                  Colors.transparent,
-                ],
-              ),
-            ),
-          ),
-
-        if (instance.modifiers.contains('fuego'))
-          const Positioned(right: 4, top: 4, child: Text('🔥', style: TextStyle(fontSize: 22))),
-
-        if (instance.modifiers.contains('hielo'))
-          const Positioned(left: 4, top: 4, child: Text('❄️', style: TextStyle(fontSize: 22))),
-
-        if (instance.modifiers.contains('arcoiris'))
-          const Positioned(right: 4, bottom: 4, child: Text('🌈', style: TextStyle(fontSize: 22))),
-
-        if (instance.modifiers.contains('electrico'))
-          const Positioned(left: 4, bottom: 4, child: Text('⚡', style: TextStyle(fontSize: 22))),
-
-        if (instance.modifiers.contains('toxico'))
-          const Positioned(bottom: 4, child: Text('☣️', style: TextStyle(fontSize: 22))),
-
-        if (instance.modifiers.contains('fantasma'))
-          Container(color: Colors.white.withOpacity(0.14)),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => FishSprite(fish: instance);
 }

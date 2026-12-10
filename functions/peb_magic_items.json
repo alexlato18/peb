@@ -1,0 +1,472 @@
+[
+  {
+    "id": "rusty_sword",
+    "name": "Espada oxidada",
+    "tier": "common"
+  },
+  {
+    "id": "iron_sword",
+    "name": "Espada de hierro",
+    "tier": "uncommon"
+  },
+  {
+    "id": "leather_armor",
+    "name": "Armadura de cuero",
+    "tier": "common"
+  },
+  {
+    "id": "iron_armor",
+    "name": "Armadura de hierro",
+    "tier": "uncommon"
+  },
+  {
+    "id": "lucky_amulet",
+    "name": "Amuleto de la suerte",
+    "tier": "rare"
+  },
+  {
+    "id": "vital_amulet",
+    "name": "Amuleto vital",
+    "tier": "rare"
+  },
+  {
+    "id": "ring_of_strength",
+    "name": "Anillo de fuerza",
+    "tier": "common"
+  },
+  {
+    "id": "ring_of_speed",
+    "name": "Anillo veloz",
+    "tier": "uncommon"
+  },
+  {
+    "id": "ring_of_brutality",
+    "name": "Anillo brutal",
+    "tier": "epic"
+  },
+  {
+    "id": "botella_mellada",
+    "name": "Botella mellada",
+    "tier": "common"
+  },
+  {
+    "id": "palo_de_fregona_imperial",
+    "name": "Palo de fregona imperial",
+    "tier": "common"
+  },
+  {
+    "id": "microfono_acoplado",
+    "name": "Micrófono acoplado",
+    "tier": "uncommon"
+  },
+  {
+    "id": "daga_del_ultimo_mensaje",
+    "name": "Daga del último mensaje",
+    "tier": "uncommon"
+  },
+  {
+    "id": "lanza_del_portero",
+    "name": "Lanza del portero",
+    "tier": "uncommon"
+  },
+  {
+    "id": "sable_del_charlatan",
+    "name": "Sable del charlatán",
+    "tier": "rare"
+  },
+  {
+    "id": "martillo_del_veredicto",
+    "name": "Martillo del veredicto",
+    "tier": "rare"
+  },
+  {
+    "id": "doble_filo_de_la_resaca",
+    "name": "Doble filo de la resaca",
+    "tier": "rare"
+  },
+  {
+    "id": "baculo_del_chisme_eterno",
+    "name": "Báculo del chisme eterno",
+    "tier": "rare"
+  },
+  {
+    "id": "mandoble_de_la_gala",
+    "name": "Mandoble de la Gala",
+    "tier": "epic"
+  },
+  {
+    "id": "navaja_de_la_ultima_ronda",
+    "name": "Navaja de la última ronda",
+    "tier": "epic"
+  },
+  {
+    "id": "cetro_de_la_presidencia",
+    "name": "Cetro de la presidencia",
+    "tier": "epic"
+  },
+  {
+    "id": "excalibrio_peb",
+    "name": "Excalibrio PEB",
+    "tier": "legendary"
+  },
+  {
+    "id": "la_argumentadora",
+    "name": "La Argumentadora",
+    "tier": "legendary"
+  },
+  {
+    "id": "arma_del_decimo_aniversario",
+    "name": "Arma del Décimo Aniversario",
+    "tier": "legendary"
+  },
+  {
+    "id": "camiseta_de_combate",
+    "name": "Camiseta de combate",
+    "tier": "common"
+  },
+  {
+    "id": "sudadera_de_madrugada",
+    "name": "Sudadera de madrugada",
+    "tier": "common"
+  },
+  {
+    "id": "chaleco_del_segurata",
+    "name": "Chaleco del segurata",
+    "tier": "uncommon"
+  },
+  {
+    "id": "abrigo_de_la_resaca",
+    "name": "Abrigo de la resaca",
+    "tier": "uncommon"
+  },
+  {
+    "id": "traje_del_orador",
+    "name": "Traje del orador",
+    "tier": "uncommon"
+  },
+  {
+    "id": "peto_del_tabernero",
+    "name": "Peto del tabernero",
+    "tier": "rare"
+  },
+  {
+    "id": "armadura_del_ausente",
+    "name": "Armadura del ausente",
+    "tier": "rare"
+  },
+  {
+    "id": "chaqueta_del_veterano",
+    "name": "Chaqueta del veterano",
+    "tier": "rare"
+  },
+  {
+    "id": "capa_de_la_sentencia",
+    "name": "Capa de la sentencia",
+    "tier": "epic"
+  },
+  {
+    "id": "coraza_del_anfitrion",
+    "name": "Coraza del anfitrión",
+    "tier": "epic"
+  },
+  {
+    "id": "traje_ceremonial_peb",
+    "name": "Traje ceremonial PEB",
+    "tier": "epic"
+  },
+  {
+    "id": "armadura_del_ultimo_en_pie",
+    "name": "Armadura del Último en Pie",
+    "tier": "legendary"
+  },
+  {
+    "id": "manto_de_los_diez_anos",
+    "name": "Manto de los Diez Años",
+    "tier": "legendary"
+  },
+  {
+    "id": "chapa_del_bar",
+    "name": "Chapa del bar",
+    "tier": "common"
+  },
+  {
+    "id": "llavero_de_la_suerte",
+    "name": "Llavero de la suerte",
+    "tier": "common"
+  },
+  {
+    "id": "dado_con_siete_caras",
+    "name": "Dado con siete caras",
+    "tier": "uncommon"
+  },
+  {
+    "id": "brujula_averiada",
+    "name": "Brújula averiada",
+    "tier": "uncommon"
+  },
+  {
+    "id": "ojo_del_cotilla",
+    "name": "Ojo del cotilla",
+    "tier": "rare"
+  },
+  {
+    "id": "medallon_de_la_inmunidad",
+    "name": "Medallón de la inmunidad",
+    "tier": "rare"
+  },
+  {
+    "id": "reliquia_del_amanecer",
+    "name": "Reliquia del amanecer",
+    "tier": "rare"
+  },
+  {
+    "id": "sello_del_juramento",
+    "name": "Sello del juramento",
+    "tier": "epic"
+  },
+  {
+    "id": "moneda_de_dos_caras_iguales",
+    "name": "Moneda de dos caras iguales",
+    "tier": "epic"
+  },
+  {
+    "id": "corazon_de_la_gala",
+    "name": "Corazón de la Gala",
+    "tier": "legendary"
+  },
+  {
+    "id": "insignia_del_fundador",
+    "name": "Insignia del Fundador",
+    "tier": "legendary"
+  },
+  {
+    "id": "anillo_de_hojalata",
+    "name": "Anillo de hojalata",
+    "tier": "common"
+  },
+  {
+    "id": "anillo_de_la_tostada",
+    "name": "Anillo de la tostada",
+    "tier": "common"
+  },
+  {
+    "id": "sortija_de_laton",
+    "name": "Sortija de latón",
+    "tier": "common"
+  },
+  {
+    "id": "anillo_del_madrugador",
+    "name": "Anillo del madrugador",
+    "tier": "uncommon"
+  },
+  {
+    "id": "anillo_del_rebotado",
+    "name": "Anillo del rebotado",
+    "tier": "uncommon"
+  },
+  {
+    "id": "anillo_del_chapuzas",
+    "name": "Anillo del chapuzas",
+    "tier": "uncommon"
+  },
+  {
+    "id": "anillo_del_tahur",
+    "name": "Anillo del tahúr",
+    "tier": "rare"
+  },
+  {
+    "id": "sello_del_duelista",
+    "name": "Sello del duelista",
+    "tier": "rare"
+  },
+  {
+    "id": "anillo_de_la_penultima",
+    "name": "Anillo de la penúltima",
+    "tier": "rare"
+  },
+  {
+    "id": "sortija_del_chisme",
+    "name": "Sortija del chisme",
+    "tier": "rare"
+  },
+  {
+    "id": "anillo_de_la_sentencia",
+    "name": "Anillo de la sentencia",
+    "tier": "epic"
+  },
+  {
+    "id": "sello_del_inmortal",
+    "name": "Sello del inmortal",
+    "tier": "epic"
+  },
+  {
+    "id": "anillo_de_la_noche_eterna",
+    "name": "Anillo de la noche eterna",
+    "tier": "epic"
+  },
+  {
+    "id": "anillo_del_decimo",
+    "name": "Anillo del Décimo",
+    "tier": "legendary"
+  },
+  {
+    "id": "sello_del_archimago",
+    "name": "Sello del Archimago",
+    "tier": "legendary"
+  },
+  {
+    "id": "anillo_del_juicio_final",
+    "name": "Anillo del Juicio Final",
+    "tier": "legendary"
+  },
+  {
+    "id": "piedra_de_afilar",
+    "name": "Piedra de afilar",
+    "tier": "common"
+  },
+  {
+    "id": "vendaje_de_taberna",
+    "name": "Vendaje de taberna",
+    "tier": "common"
+  },
+  {
+    "id": "cafe_del_dia_despues",
+    "name": "Café del día después",
+    "tier": "common"
+  },
+  {
+    "id": "tonico_de_hierro",
+    "name": "Tónico de hierro",
+    "tier": "uncommon"
+  },
+  {
+    "id": "tinta_de_criticos",
+    "name": "Tinta de críticos",
+    "tier": "uncommon"
+  },
+  {
+    "id": "pocima_del_bocazas",
+    "name": "Pócima del bocazas",
+    "tier": "uncommon"
+  },
+  {
+    "id": "elixir_de_las_tres",
+    "name": "Elixir de las tres",
+    "tier": "rare"
+  },
+  {
+    "id": "infusion_del_duende",
+    "name": "Infusión del duende",
+    "tier": "rare"
+  },
+  {
+    "id": "racion_del_campeon",
+    "name": "Ración del campeón",
+    "tier": "rare"
+  },
+  {
+    "id": "pocima_de_furia",
+    "name": "Pócima de furia",
+    "tier": "epic"
+  },
+  {
+    "id": "escudo_en_frasco",
+    "name": "Escudo en frasco",
+    "tier": "epic"
+  },
+  {
+    "id": "esencia_de_critico_perfecto",
+    "name": "Esencia de crítico perfecto",
+    "tier": "epic"
+  },
+  {
+    "id": "ambrosia_de_la_gala",
+    "name": "Ambrosía de la Gala",
+    "tier": "legendary"
+  },
+  {
+    "id": "frasco_del_ultimo_superviviente",
+    "name": "Frasco del Último Superviviente",
+    "tier": "legendary"
+  },
+  {
+    "id": "azucar_de_guerra",
+    "name": "Azúcar de guerra",
+    "tier": "common"
+  },
+  {
+    "id": "tirita_del_gladiador",
+    "name": "Tirita del gladiador",
+    "tier": "common"
+  },
+  {
+    "id": "chuleta_de_combate",
+    "name": "Chuleta de combate",
+    "tier": "common"
+  },
+  {
+    "id": "frasco_de_eco",
+    "name": "Frasco de eco",
+    "tier": "uncommon"
+  },
+  {
+    "id": "polvo_de_suerte",
+    "name": "Polvo de suerte",
+    "tier": "uncommon"
+  },
+  {
+    "id": "pergamino_del_aprendiz",
+    "name": "Pergamino del aprendiz",
+    "tier": "uncommon"
+  },
+  {
+    "id": "bolsa_de_monedas_olvidada",
+    "name": "Bolsa de monedas olvidada",
+    "tier": "uncommon"
+  },
+  {
+    "id": "papiro_del_veterano",
+    "name": "Papiro del veterano",
+    "tier": "rare"
+  },
+  {
+    "id": "cheque_de_la_gala",
+    "name": "Cheque de la Gala",
+    "tier": "rare"
+  },
+  {
+    "id": "cupon_del_mercader",
+    "name": "Cupón del mercader",
+    "tier": "rare"
+  },
+  {
+    "id": "pase_de_la_segunda_oportunidad",
+    "name": "Pase de la segunda oportunidad",
+    "tier": "rare"
+  },
+  {
+    "id": "pergamino_de_sabiduria",
+    "name": "Pergamino de sabiduría",
+    "tier": "epic"
+  },
+  {
+    "id": "saco_del_botin",
+    "name": "Saco del botín",
+    "tier": "epic"
+  },
+  {
+    "id": "pase_del_mercader",
+    "name": "Pase del mercader",
+    "tier": "epic"
+  },
+  {
+    "id": "escudo_de_antimagia",
+    "name": "Escudo de Antimagia",
+    "tier": "legendary"
+  },
+  {
+    "id": "espejo_de_rebote",
+    "name": "Espejo de Rebote",
+    "tier": "legendary"
+  }
+]

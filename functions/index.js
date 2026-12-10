@@ -522,6 +522,7 @@ exports.ensureTodayDailyGames = onCall(
     return result;
   }
 );
+
 // ======================================================
 // NOTIFICACIONES SOCIAL
 // ======================================================
@@ -661,6 +662,15 @@ exports.notifyNewSocialPost = onDocumentCreated(
   }
 );
 
+exports.pebAiChat = require("./pebAiChat").pebAiChat;
+// ======================================================
+// PHOTO HASH FUNCTIONS
+// ======================================================
+
+const photoHashFunctions = require("./photoHashFunctions");
+
+exports.backfillPhotoHashes = photoHashFunctions.backfillPhotoHashes;
+exports.hashPhotoOnCreate = photoHashFunctions.hashPhotoOnCreate;
 exports.notifyNewPrivateMessage = onDocumentCreated(
   {
     document: "groups/peb/private_chats/{chatId}/messages/{messageId}",
@@ -723,3 +733,26 @@ exports.notifyNewPrivateMessage = onDocumentCreated(
     }
   }
 );
+
+exports.pebMagicMaintenance =
+  require('./peb_magic_maintenance').pebMagicMaintenance;
+
+exports.pebUseConsumable =
+  require('./peb_use_consumable').pebUseConsumable;
+
+exports.pebClaimDailyXp =
+  require('./peb_claim_daily_xp').pebClaimDailyXp;
+
+const pebMagic = require('./peb_magic_actions');
+
+exports.pebCastMageSpell = pebMagic.pebCastMageSpell;
+exports.pebRedeemMageCard = pebMagic.pebRedeemMageCard;
+exports.pebMagicEquippedChoices =
+    pebMagic.pebMagicEquippedChoices;
+
+const pebBeer = require('./peb_beer');
+
+exports.pebBeerCreate = pebBeer.pebBeerCreate;
+exports.pebBeerSaveTasting = pebBeer.pebBeerSaveTasting;
+exports.pebBeerDeleteTasting = pebBeer.pebBeerDeleteTasting;
+exports.pebBeerSetCover = pebBeer.pebBeerSetCover;

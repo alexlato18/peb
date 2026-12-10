@@ -43,3 +43,11 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+# Credenciales privadas
+serviceAccountKey.json
+
+# Archivos comprimidos de desarrollo
+*.rar
+
+# Exportaciones de datos
+/exportaciones_gala/

@@ -1,9 +1,11 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 enum FishRarity { comun, pocoComun, epico, legendario }
+enum FishModifier { da }
 
-enum FishModifier { fuego, hielo, arcoiris, electrico, toxico, fantasma }
-
+/// Conserva el nombre público FishInstance para no romper el Home de PEB.
+/// Los nuevos campos del audio son opcionales: documentos sin audio siguen
+/// funcionando con normalidad.
 class FishInstance {
   final String id;
   final String fishId;
@@ -13,6 +15,9 @@ class FishInstance {
   final String ownerProfileId;
   final String? senderProfileId;
   final String? customImageUrl;
+  final String? audioUrl;
+  final String? audioStoragePath;
+  final int? audioDurationSeconds;
   final Timestamp? obtainedAt;
 
   const FishInstance({
@@ -24,6 +29,9 @@ class FishInstance {
     required this.ownerProfileId,
     this.senderProfileId,
     this.customImageUrl,
+    this.audioUrl,
+    this.audioStoragePath,
+    this.audioDurationSeconds,
     this.obtainedAt,
   });
 
@@ -36,72 +44,74 @@ class FishInstance {
     String? ownerProfileId,
     String? senderProfileId,
     String? customImageUrl,
+    String? audioUrl,
+    String? audioStoragePath,
+    int? audioDurationSeconds,
     Timestamp? obtainedAt,
-  }) {
-    return FishInstance(
-      id: id ?? this.id,
-      fishId: fishId ?? this.fishId,
-      shiny: shiny ?? this.shiny,
-      shinyHue: shinyHue ?? this.shinyHue,
-      modifiers: modifiers ?? this.modifiers,
-      ownerProfileId: ownerProfileId ?? this.ownerProfileId,
-      senderProfileId: senderProfileId ?? this.senderProfileId,
-      customImageUrl: customImageUrl ?? this.customImageUrl,
-      obtainedAt: obtainedAt ?? this.obtainedAt,
-    );
-  }
+  }) => FishInstance(
+        id: id ?? this.id,
+        fishId: fishId ?? this.fishId,
+        shiny: shiny ?? this.shiny,
+        shinyHue: shinyHue ?? this.shinyHue,
+        modifiers: modifiers ?? this.modifiers,
+        ownerProfileId: ownerProfileId ?? this.ownerProfileId,
+        senderProfileId: senderProfileId ?? this.senderProfileId,
+        customImageUrl: customImageUrl ?? this.customImageUrl,
+        audioUrl: audioUrl ?? this.audioUrl,
+        audioStoragePath: audioStoragePath ?? this.audioStoragePath,
+        audioDurationSeconds: audioDurationSeconds ?? this.audioDurationSeconds,
+        obtainedAt: obtainedAt ?? this.obtainedAt,
+      );
 
   factory FishInstance.fromMap(String id, Map<String, dynamic> data) {
     return FishInstance(
       id: id,
-      fishId: data['fishId'] ?? '',
-      shiny: data['shiny'] ?? false,
+      fishId: (data['animalId'] ?? data['fishId'] ?? '') as String,
+      shiny: data['shiny'] == true,
       shinyHue: (data['shinyHue'] as num?)?.toDouble(),
       modifiers: List<String>.from(data['modifiers'] ?? const []),
-      ownerProfileId: data['ownerProfileId'] ?? '',
-      senderProfileId: data['senderProfileId'],
-      customImageUrl: data['customImageUrl'],
+      ownerProfileId: (data['ownerProfileId'] ?? '') as String,
+      senderProfileId: data['senderProfileId'] as String?,
+      customImageUrl: data['customImageUrl'] as String?,
+      audioUrl: data['audioUrl'] as String?,
+      audioStoragePath: data['audioStoragePath'] as String?,
+      audioDurationSeconds: (data['audioDurationSeconds'] as num?)?.toInt(),
       obtainedAt: data['obtainedAt'] as Timestamp?,
     );
   }
 
-  Map<String, dynamic> toMap() {
-    return {
-      'fishId': fishId,
-      'shiny': shiny,
-      'shinyHue': shinyHue,
-      'modifiers': modifiers,
-      'ownerProfileId': ownerProfileId,
-      'senderProfileId': senderProfileId,
-      'customImageUrl': customImageUrl,
-      'obtainedAt': FieldValue.serverTimestamp(),
-    };
-  }
+  Map<String, dynamic> toMap() => {
+        'animalId': fishId,
+        'fishId': fishId, // alias temporal para código antiguo.
+        'shiny': shiny,
+        'shinyHue': shinyHue,
+        'modifiers': modifiers,
+        'ownerProfileId': ownerProfileId,
+        'senderProfileId': senderProfileId,
+        'customImageUrl': customImageUrl,
+        'audioUrl': audioUrl,
+        'audioStoragePath': audioStoragePath,
+        'audioDurationSeconds': audioDurationSeconds,
+        'obtainedAt': FieldValue.serverTimestamp(),
+      };
 
-  Map<String, dynamic> toPendingMap() {
-    return {
-      'id': id,
-      'fishId': fishId,
-      'shiny': shiny,
-      'shinyHue': shinyHue,
-      'modifiers': modifiers,
-      'ownerProfileId': ownerProfileId,
-      'senderProfileId': senderProfileId,
-      'customImageUrl': customImageUrl,
-    };
-  }
+  Map<String, dynamic> toPendingMap() => {
+        'id': id,
+        'animalId': fishId,
+        'fishId': fishId,
+        'shiny': shiny,
+        'shinyHue': shinyHue,
+        'modifiers': modifiers,
+        'ownerProfileId': ownerProfileId,
+      };
 
-  factory FishInstance.fromPendingMap(Map<String, dynamic> data) {
-    return FishInstance(
-      id: data['id'] ?? '',
-      fishId: data['fishId'] ?? '',
-      shiny: data['shiny'] ?? false,
-      shinyHue: (data['shinyHue'] as num?)?.toDouble(),
-      modifiers: List<String>.from(data['modifiers'] ?? const []),
-      ownerProfileId: data['ownerProfileId'] ?? '',
-      senderProfileId: data['senderProfileId'],
-      customImageUrl: data['customImageUrl'],
-      obtainedAt: Timestamp.now(),
-    );
-  }
+  factory FishInstance.fromPendingMap(Map<String, dynamic> data) => FishInstance(
+        id: (data['id'] ?? '') as String,
+        fishId: (data['animalId'] ?? data['fishId'] ?? '') as String,
+        shiny: data['shiny'] == true,
+        shinyHue: (data['shinyHue'] as num?)?.toDouble(),
+        modifiers: List<String>.from(data['modifiers'] ?? const []),
+        ownerProfileId: (data['ownerProfileId'] ?? '') as String,
+        obtainedAt: Timestamp.now(),
+      );
 }

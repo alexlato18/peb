@@ -28,6 +28,10 @@ class SocialRepository {
         .snapshots()
         .map(
           (snap) => snap.docs
+              .where((d) {
+                final hidden=d.data()['magicHiddenUntil'];
+                return !(hidden is Timestamp && DateTime.now().isBefore(hidden.toDate()));
+              })
               .map((d) => SocialPost.fromMap(d.id, d.data()))
               .toList(),
         );

@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:peb/data/secret_tags.dart';
 import 'package:peb/services/ghost_services.dart';
-import 'package:peb/social/utils/video_launcher.dart';
+import 'social_video_player_screen.dart';
 
 import '../../data/profile_repository.dart';
 import '../../data/tag_style_repository.dart';
@@ -446,7 +446,12 @@ class _SocialFeedScreenState extends State<SocialFeedScreen> {
       children: [
         _buildReactionSummary(post),
         const SizedBox(height: 6),
-        Row(
+        // Wrap evita el RenderFlex overflow en pantallas estrechas y
+        // cuando el tamaño de letra del dispositivo está aumentado.
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             InkWell(
               borderRadius: BorderRadius.circular(999),
@@ -456,6 +461,7 @@ class _SocialFeedScreenState extends State<SocialFeedScreen> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
                 child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
                       hasLiked ? Icons.favorite : Icons.favorite_border,
@@ -468,13 +474,13 @@ class _SocialFeedScreenState extends State<SocialFeedScreen> {
                 ),
               ),
             ),
-            const SizedBox(width: 8),
             InkWell(
               borderRadius: BorderRadius.circular(999),
               onTap: () => _showReactions(post),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
                 child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
                       myReaction ?? '🙂',
@@ -486,13 +492,13 @@ class _SocialFeedScreenState extends State<SocialFeedScreen> {
                 ),
               ),
             ),
-            const SizedBox(width: 8),
             InkWell(
               borderRadius: BorderRadius.circular(999),
               onTap: () => _openComments(post),
               child: const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 6, vertical: 6),
                 child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(Icons.mode_comment_outlined, size: 20),
                     SizedBox(width: 4),
@@ -912,31 +918,33 @@ class _VideoPreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () async {
-        try {
-          await VideoLauncher.openExternal(mediaUrl);
-        } catch (_) {
-          if (!context.mounted) return;
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('No se pudo abrir el vídeo')),
+    return Material(
+      color: Colors.black,
+      borderRadius: BorderRadius.circular(14),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () {
+          // Abre el reproductor de PEB; no envía la URL al navegador.
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => SocialVideoPlayerScreen(videoUrl: mediaUrl),
+            ),
           );
-        }
-      },
-      child: Container(
-        width: double.infinity,
-        height: 220,
-        decoration: BoxDecoration(
-          color: Colors.black,
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: const Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.play_circle_fill, color: Colors.white, size: 68),
-            SizedBox(height: 10),
-            Text('Tocar para abrir vídeo', style: TextStyle(color: Colors.white)),
-          ],
+        },
+        child: const SizedBox(
+          width: double.infinity,
+          height: 220,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.play_circle_fill_rounded, color: Colors.white, size: 68),
+              SizedBox(height: 10),
+              Text(
+                'Reproducir vídeo',
+                style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
+              ),
+            ],
+          ),
         ),
       ),
     );

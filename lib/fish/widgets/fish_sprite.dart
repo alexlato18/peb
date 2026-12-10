@@ -53,43 +53,65 @@ class _FishSpriteState extends State<FishSprite>
   }
 
   bool _has(String mod) => widget.fish.modifiers.contains(mod);
-  Widget _buildFishImage(String assetPath) {
-    Widget image;
+  Widget _missingSprite(FishDefinition definition) {
+    // Los emojis ocultaban las rutas incorrectas y dificultaban depurar.
+    return Tooltip(
+      message: 'Sprite no disponible: ${definition.assetPath} (${widget.fish.fishId})',
+      child: const Center(
+        child: Icon(Icons.image_not_supported_outlined,
+            color: Color(0xFFFFC067), size: 36),
+      ),
+    );
+  }
 
-    if (widget.fish.customImageUrl != null &&
-        widget.fish.customImageUrl!.isNotEmpty) {
+  Widget _assetImage(FishDefinition definition) {
+    if (definition.assetPath.isEmpty) {
+      debugPrint('[PEB/GRANJA] ID NO ENCONTRADO: ${widget.fish.fishId}');
+      return _missingSprite(definition);
+    }
+    return Image.asset(
+      definition.assetPath,
+      fit: BoxFit.contain,
+      gaplessPlayback: true,
+      errorBuilder: (context, error, stackTrace) {
+        debugPrint('[PEB/GRANJA] ERROR CARGANDO ASSET '
+            '${definition.assetPath} | animal=${widget.fish.fishId} | $error');
+        return _missingSprite(definition);
+      },
+    );
+  }
+
+  Widget _buildFishImage(FishDefinition definition) {
+    final url = widget.fish.customImageUrl;
+    Widget image;
+    if (url != null && url.isNotEmpty) {
+      // Si falla la imagen personalizada, mostrar el sprite base, NO emoji.
       image = Image.network(
-        widget.fish.customImageUrl!,
+        url,
         fit: BoxFit.contain,
+        gaplessPlayback: true,
+        errorBuilder: (context, error, stackTrace) {
+          debugPrint('[PEB/GRANJA] FOTO PERSONALIZADA FALLIDA '
+              '| animal=${widget.fish.fishId} | $error');
+          return _assetImage(definition);
+        },
       );
     } else {
-      image = Image.asset(
-        assetPath,
-        fit: BoxFit.contain,
-      );
+      image = _assetImage(definition);
     }
 
-    if (!widget.fish.shiny) {
-      return image;
-    }
-
-    final hue = widget.fish.shinyHue ?? 45;
-
-    final shinyColor = HSVColor.fromAHSV(
-      1,
-      hue,
-      0.95,
-      1,
+    if (!widget.fish.shiny) return image;
+    final color = HSVColor.fromAHSV(
+      1, widget.fish.shinyHue ?? 45, 0.80, 1,
     ).toColor();
-
     return ColorFiltered(
       colorFilter: ColorFilter.mode(
-        shinyColor.withOpacity(0.72),
-        BlendMode.modulate,
+        color.withOpacity(0.58), BlendMode.modulate,
       ),
       child: image,
     );
   }
+
   @override
   Widget build(BuildContext context) {
     final definition = getFishDefinitionById(widget.fish.fishId);
@@ -128,7 +150,7 @@ class _FishSpriteState extends State<FishSprite>
             padding: const EdgeInsets.all(12),
             child: Opacity(
               opacity: _has('fantasma') ? 0.58 : 1,
-              child: _buildFishImage(definition.assetPath),
+              child: _buildFishImage(definition),
             ),
           ),
         );
